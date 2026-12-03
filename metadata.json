@@ -1,0 +1,6 @@
+{
+  "name": "FreeFlow AI Studio",
+  "description": "Zero-cost client-side AI developer studio for OpenRouter :free models and Google Gemini free tier with BYOK key vault, SSE streaming, thinking viewer, and automatic cross-provider failover.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
