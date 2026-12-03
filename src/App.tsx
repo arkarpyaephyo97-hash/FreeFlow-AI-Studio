@@ -413,6 +413,7 @@ export default function App() {
   useEffect(() => {
     let active = true;
     const initCatalog = async () => {
+      if (!navigator.onLine) return;
       const builtInAvailable = await fetchBuiltInGeminiStatus();
       if (!active) return;
       setHasBuiltInGeminiKey(builtInAvailable);
@@ -442,9 +443,14 @@ export default function App() {
       ]);
     };
 
+    const retryCatalogWhenOnline = () => {
+      void initCatalog();
+    };
+    window.addEventListener('online', retryCatalogWhenOnline);
     void initCatalog();
     return () => {
       active = false;
+      window.removeEventListener('online', retryCatalogWhenOnline);
     };
     // Run initial catalog & built-in key check once on mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1803,7 +1809,7 @@ export default function App() {
       {/* Main Studio Workspace */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Studio Header Bar */}
-        <header className="flex items-center justify-between gap-3 border-b border-slate-800/90 bg-[#0B101B] px-4 py-2.5">
+        <header className="flex items-center justify-between gap-2 border-b border-slate-800/90 bg-[#0B101B] px-3 py-2.5 sm:gap-3 sm:px-4">
           {/* Left: Mobile Menu + Active Model Breadcrumb & Privacy / Zero-Cost Info */}
           <div className="flex min-w-0 items-center gap-3">
             <button
@@ -1867,11 +1873,11 @@ export default function App() {
           </div>
 
           {/* Right: Command Palette + Shortcuts + Bundle + Language + API Keys */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1 shrink-0 sm:gap-2">
             <button
               type="button"
               onClick={() => setIsCommandPaletteOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-slate-700/90 bg-[#0F1623] px-3 py-1.5 text-xs leading-relaxed font-medium text-slate-300 transition-colors hover:border-sky-500/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/90 bg-[#0F1623] px-2 py-1.5 text-xs leading-relaxed font-medium text-slate-300 transition-colors hover:border-sky-500/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 whitespace-nowrap shrink-0 sm:gap-2 sm:px-3"
               title={t.header.commandPaletteTitle}
             >
               <Search className="h-3.5 w-3.5 text-sky-400 shrink-0" />
@@ -1904,7 +1910,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => openBundleModal('export')}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/90 bg-[#0F1623] px-3 py-1.5 text-xs leading-relaxed font-medium text-slate-200 transition-colors hover:border-sky-500/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 whitespace-nowrap shrink-0"
+              className="hidden items-center gap-1.5 rounded-full border border-slate-700/90 bg-[#0F1623] px-3 py-1.5 text-xs leading-relaxed font-medium text-slate-200 transition-colors hover:border-sky-500/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 whitespace-nowrap sm:inline-flex sm:shrink-0"
               title={t.header.backupBundleTitle}
             >
               <Package className="h-3.5 w-3.5 text-sky-400 shrink-0" />
@@ -1920,7 +1926,7 @@ export default function App() {
                 type="button"
                 onClick={() => setLang('en')}
                 aria-pressed={lang === 'en'}
-                className={`rounded-full px-2.5 py-1 text-xs leading-relaxed font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                className={`rounded-full px-2 py-1 text-xs leading-relaxed font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:px-2.5 ${
                   lang === 'en'
                     ? 'bg-sky-500 text-slate-950 font-semibold'
                     : 'text-slate-400 hover:text-slate-200'
@@ -1932,7 +1938,7 @@ export default function App() {
                 type="button"
                 onClick={() => setLang('my')}
                 aria-pressed={lang === 'my'}
-                className={`font-myanmar rounded-full px-2.5 py-1 text-xs leading-relaxed font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                className={`font-myanmar rounded-full px-2 py-1 text-xs leading-relaxed font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:px-2.5 ${
                   lang === 'my'
                     ? 'bg-sky-500 text-slate-950 font-semibold'
                     : 'text-slate-400 hover:text-slate-200'
@@ -1945,13 +1951,13 @@ export default function App() {
             <button
               type="button"
               onClick={() => openVault(null, null)}
-              className="inline-flex items-center gap-2.5 rounded-full border border-slate-700/90 bg-[#0F1623] px-3.5 py-1.5 text-xs leading-relaxed font-medium text-slate-200 transition-colors hover:border-sky-500/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1 rounded-full border border-slate-700/90 bg-[#0F1623] px-2 py-1.5 text-xs leading-relaxed font-medium text-slate-200 transition-colors hover:border-sky-500/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 whitespace-nowrap shrink-0 sm:gap-2.5 sm:px-3.5"
               title={t.header.manageApiKeysTitle}
             >
               <KeyRound className="h-3.5 w-3.5 text-sky-400 shrink-0" />
               <span className="hidden sm:inline">{t.header.apiKeys}</span>
               <span className="hidden sm:inline h-3 w-px bg-slate-700" aria-hidden="true" />
-              <span className="inline-flex items-center gap-1.5">
+              <span className="hidden items-center gap-1.5 sm:inline-flex">
                 <span
                   className={`h-2 w-2 rounded-full ${
                     hasOpenRouterKey ? 'bg-emerald-400' : 'bg-slate-600'
@@ -1962,7 +1968,7 @@ export default function App() {
                   OR
                 </span>
               </span>
-              <span className="inline-flex items-center gap-1.5">
+              <span className="hidden items-center gap-1.5 sm:inline-flex">
                 <span
                   className={`h-2 w-2 rounded-full ${
                     hasGeminiKey ? 'bg-emerald-400' : 'bg-slate-600'

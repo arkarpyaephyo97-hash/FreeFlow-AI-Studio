@@ -403,13 +403,17 @@ async function startServer() {
   app.use('/api/gemini', (req: Request, res: Response, next) => {
     const origin = req.get('origin');
     const requestHost = req.get('host');
+    const fetchSite = req.get('sec-fetch-site')?.toLowerCase();
     let originHost = '';
     try {
       originHost = origin ? new URL(origin).host : '';
     } catch {
       originHost = '';
     }
-    if (!requestHost || !originHost || originHost.toLowerCase() !== requestHost.toLowerCase()) {
+    const originMatchesHost =
+      Boolean(origin) && originHost.toLowerCase() === requestHost?.toLowerCase();
+    const browserConfirmsSameOrigin = !origin && fetchSite === 'same-origin';
+    if (!requestHost || (!originMatchesHost && !browserConfirmsSameOrigin)) {
       res.status(403).json({ error: { status: 403, message: 'Same-origin request required.' } });
       return;
     }

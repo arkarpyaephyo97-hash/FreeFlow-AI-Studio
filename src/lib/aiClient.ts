@@ -35,6 +35,7 @@ export function redactSensitiveText(value: string): string {
   return value
     .replace(/\bAIza[0-9A-Za-z_-]{20,}\b/g, '[REDACTED_API_KEY]')
     .replace(/\bAQ\.[A-Za-z0-9._-]{12,}\b/g, '[REDACTED_API_KEY]')
+    .replace(/\bsk-or-v1-[A-Za-z0-9_-]{12,}\b/gi, '[REDACTED_API_KEY]')
     .replace(/\bBearer\s+[A-Za-z0-9._~+/-]{12,}=?/gi, 'Bearer [REDACTED]')
     .replace(/([?&](?:key|api_key|access_token|token)=)[^&#\s]+/gi, '$1[REDACTED]')
     .replace(/\b(api[_-]?key|token|secret|password)\b\s*[:=]\s*([^\s,"';&]+)/gi, '$1=[REDACTED]');
@@ -332,7 +333,7 @@ function scoreGeminiModelPriority(id: string): number {
 
 /**
  * Live discovery of Free-Tier-eligible generateContent-capable gemini-* and gemma-4-* chat models
- * via GET https://generativelanguage.googleapis.com/v1beta/models?key=<GEMINI_API_KEY>.
+ * via GET https://generativelanguage.googleapis.com/v1beta/models with an x-goog-api-key header.
  * For AQ. Vertex AI Express keys, returns the verified Vertex publisher models.
  */
 export async function fetchGeminiLiveModels(
@@ -1317,7 +1318,7 @@ interface VertexStreamParams {
 
 /**
  * Native Google Vertex AI Express SSE streaming adapter for AQ.... keys:
- * POST https://aiplatform.googleapis.com/v1/publishers/google/models/${modelId}:streamGenerateContent?alt=sse&key=<KEY>
+ * POST https://aiplatform.googleapis.com/v1/publishers/google/models/${modelId}:streamGenerateContent?alt=sse with an x-goog-api-key header.
  */
 async function streamVertexExpressCompletion(
   params: VertexStreamParams

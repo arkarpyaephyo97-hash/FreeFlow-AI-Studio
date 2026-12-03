@@ -41,3 +41,15 @@ test('network errors fail over and credential-like values are redacted from deta
   assert.doesNotMatch(error.detail, /demo-placeholder|another-placeholder/);
   assert.match(error.detail, /\[REDACTED\]/);
 });
+
+test('OpenRouter credentials in permanent 401 errors are redacted without enabling failover', () => {
+  const error = new ApiRequestError({
+    status: 401,
+    title: '401 Invalid Key',
+    detail: 'Invalid credentials sk-or-v1-TEST_ONLY_DUMMY_0123456789abcdef',
+  });
+
+  assert.equal(error.isFailoverEligible, false);
+  assert.doesNotMatch(error.detail, /sk-or-v1-TEST_ONLY_DUMMY/);
+  assert.match(error.detail, /\[REDACTED_API_KEY\]/);
+});

@@ -253,7 +253,7 @@ export const BundleTransferModal: React.FC<BundleTransferModalProps> = ({
         {/* Segmented Mode Tabs */}
         <div className="border-b border-slate-800/90 bg-[#0B101B] px-6 py-3">
           <div
-            className="inline-flex rounded-lg border border-slate-800 bg-[#090D16] p-1"
+            className="flex w-full min-w-0 rounded-lg border border-slate-800 bg-[#090D16] p-1"
             role="tablist"
           >
             <button
@@ -261,28 +261,28 @@ export const BundleTransferModal: React.FC<BundleTransferModalProps> = ({
               role="tab"
               aria-selected={activeTab === 'export'}
               onClick={() => setActiveTab('export')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs leading-relaxed font-medium transition-colors whitespace-nowrap ${
+              className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-center text-xs leading-relaxed font-medium transition-colors sm:px-3.5 ${
                 activeTab === 'export'
                   ? 'bg-sky-500 text-slate-950 font-semibold'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
               <Download className="h-3.5 w-3.5 shrink-0" />
-              <span>{t.bundle.tabExport}</span>
+              <span className="min-w-0 break-words">{t.bundle.tabExport}</span>
             </button>
             <button
               type="button"
               role="tab"
               aria-selected={activeTab === 'import'}
               onClick={() => setActiveTab('import')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs leading-relaxed font-medium transition-colors whitespace-nowrap ${
+              className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-center text-xs leading-relaxed font-medium transition-colors sm:px-3.5 ${
                 activeTab === 'import'
                   ? 'bg-sky-500 text-slate-950 font-semibold'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
               <Upload className="h-3.5 w-3.5 shrink-0" />
-              <span>{t.bundle.tabImport}</span>
+              <span className="min-w-0 break-words">{t.bundle.tabImport}</span>
             </button>
           </div>
         </div>
